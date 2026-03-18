@@ -62,7 +62,7 @@ public class PhotinoServer
             .GetActiveTcpListeners()
             .Any(x => x.Port == port))
         {
-            if (port > port + portRange)
+            if (port > startPort + portRange)
                 throw new SystemException($"Couldn't find open port within range {port - portRange} - {port}.");
             port++;
         }
