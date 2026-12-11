@@ -18,6 +18,13 @@ jobs:
 
     steps:
     - task: UseDotNet@2
+      displayName: 'Use .NET 8 SDK and runtime'
+      inputs:
+        packageType: sdk
+        version: 8.0.x
+        installationPath: $(Agent.ToolsDirectory)/dotnet
+
+    - task: UseDotNet@2
       displayName: 'Use .NET 9 sdk'
       inputs:
         packageType: sdk
@@ -27,7 +34,9 @@ jobs:
     - task: NuGetAuthenticate@1
       displayName: 'NuGet Authenticate'
 
-    #Build and Create NuGet package
+    - script: dotnet test Photino.NET.Server.Tests/Photino.NET.Server.Tests.csproj -c $(buildConfiguration)
+      displayName: Run managed regression tests
+
     - task: CmdLine@2
       displayName: 'Build and Create NuGet package'
       inputs:
